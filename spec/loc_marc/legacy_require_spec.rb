@@ -9,6 +9,9 @@ RSpec.describe "require \"loc-marc\" (pre-rename entry point)" do
     script = <<~RUBY
       require "loc-marc"
       puts $LOADED_FEATURES.include?(File.join(#{lib.inspect}, "loc_marc.rb"))
+      # Code lists load lazily, so reference the constant before asserting
+      # that the shim exposes the real gem's code lists.
+      LocMarc::Codes::Country
       puts defined?(LocMarc::Codes::Country).inspect
     RUBY
 

@@ -1,24 +1,24 @@
-require 'shale'
+# frozen_string_literal: true
 
-require_relative 'subfieldatafield_type'
+require "lutaml/model"
 
 module LocMarc
-  class DataFieldType < Shale::Mapper
-    attribute :id, Shale::Type::Value
-    attribute :tag, Shale::Type::String
-    attribute :ind1, Shale::Type::String
-    attribute :ind2, Shale::Type::String
+  class DataFieldType < Lutaml::Model::Serializable
+    attribute :id, :string
+    attribute :tag, :string
+    attribute :ind1, :string
+    attribute :ind2, :string
     attribute :subfield, SubfieldatafieldType, collection: true
 
     xml do
-      root 'dataFieldType'
-      namespace 'http://www.loc.gov/MARC21/slim', 'xmlns'
+      root "dataFieldType"
+      namespace MarcNamespace
 
-      map_attribute 'id', to: :id
-      map_attribute 'tag', to: :tag
-      map_attribute 'ind1', to: :ind1
-      map_attribute 'ind2', to: :ind2
-      map_element 'subfield', to: :subfield
+      map_attribute "id", to: :id
+      map_attribute "tag", to: :tag
+      map_attribute "ind1", to: :ind1
+      map_attribute "ind2", to: :ind2
+      map_element "subfield", to: :subfield
     end
   end
 end

@@ -1,18 +1,18 @@
-require 'shale'
+# frozen_string_literal: true
 
-require_relative 'record'
+require "lutaml/model"
 
 module LocMarc
-  class Collection < Shale::Mapper
-    attribute :id, Shale::Type::Value
+  class Collection < Lutaml::Model::Serializable
+    attribute :id, :string
     attribute :record, Record, collection: true
 
     xml do
-      root 'collection'
-      namespace 'http://www.loc.gov/MARC21/slim', 'xmlns'
+      root "collection"
+      namespace MarcNamespace
 
-      map_attribute 'id', to: :id
-      map_element 'record', to: :record
+      map_attribute "id", to: :id
+      map_element "record", to: :record
     end
   end
 end
