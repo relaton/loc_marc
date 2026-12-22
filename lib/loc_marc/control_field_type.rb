@@ -1,18 +1,20 @@
-require 'shale'
+# frozen_string_literal: true
+
+require "lutaml/model"
 
 module LocMarc
-  class ControlFieldType < Shale::Mapper
-    attribute :content, Shale::Type::String
-    attribute :id, Shale::Type::Value
-    attribute :tag, Shale::Type::String
+  class ControlFieldType < Lutaml::Model::Serializable
+    attribute :content, :string
+    attribute :id, :string
+    attribute :tag, :string
 
     xml do
-      root 'controlFieldType'
-      namespace 'http://www.loc.gov/MARC21/slim', 'xmlns'
+      root "controlFieldType"
+      namespace MarcNamespace
 
       map_content to: :content
-      map_attribute 'id', to: :id
-      map_attribute 'tag', to: :tag
+      map_attribute "id", to: :id
+      map_attribute "tag", to: :tag
     end
   end
 end

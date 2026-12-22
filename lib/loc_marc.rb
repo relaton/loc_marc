@@ -1,15 +1,16 @@
 # frozen_string_literal: true
 
-require_relative "loc_marc/version"
-
 module LocMarc
+  autoload :VERSION, "loc_marc/version"
+
   class Error < StandardError; end
-  # Your code goes here...
+
+  autoload :MarcNamespace, "loc_marc/namespace"
+  autoload :Collection, "loc_marc/collection"
+  autoload :Record, "loc_marc/record"
+  autoload :LeaderFieldType, "loc_marc/leader_field_type"
+  autoload :ControlFieldType, "loc_marc/control_field_type"
+  autoload :DataFieldType, "loc_marc/data_field_type"
+  autoload :SubfieldatafieldType, "loc_marc/subfieldatafield_type"
+  autoload :Codes, "loc_marc/codes"
 end
-
-require 'shale'
-require 'shale/adapter/nokogiri'
-Shale.xml_adapter = Shale::Adapter::Nokogiri
-
-require_relative "loc_marc/collection"
-require_relative "loc_marc/codes"

@@ -28,10 +28,11 @@ module LocMarc
         database[code]
       end
     end
+
+    # Each list parses its data lazily, on first reference.
+    autoload :Relator, "loc_marc/codes/relator"
+    autoload :Language, "loc_marc/codes/language"
+    autoload :Country, "loc_marc/codes/country"
+    autoload :GeographicArea, "loc_marc/codes/geographic_area"
   end
 end
-
-require_relative "codes/relator"
-require_relative "codes/language"
-require_relative "codes/country"
-require_relative "codes/geographic_area"

@@ -1,16 +1,18 @@
-require 'shale'
+# frozen_string_literal: true
+
+require "lutaml/model"
 
 module LocMarc
-    class LeaderFieldType < Shale::Mapper
-    attribute :content, Shale::Type::String
-    attribute :id, Shale::Type::Value
+  class LeaderFieldType < Lutaml::Model::Serializable
+    attribute :content, :string
+    attribute :id, :string
 
     xml do
-      root 'leaderFieldType'
-      namespace 'http://www.loc.gov/MARC21/slim', 'xmlns'
+      root "leaderFieldType"
+      namespace MarcNamespace
 
       map_content to: :content
-      map_attribute 'id', to: :id
+      map_attribute "id", to: :id
     end
   end
 end
