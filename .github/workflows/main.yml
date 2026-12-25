@@ -9,12 +9,17 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    name: Ruby ${{ matrix.ruby }}
+    runs-on: ${{ matrix.os }}
+    # Ruby 4.1.0 (2026-12-25) is a required leg here, as in the shared rake
+    # template: no continue-on-error, so a 4.1 failure fails this workflow.
+    name: Test on Ruby ${{ matrix.ruby }} ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         ruby:
           - '3.2'
+          - '4.1'
 
     steps:
     - uses: actions/checkout@v4
